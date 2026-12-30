@@ -11,3 +11,4 @@
 *.zip
 .env*
 local.properties
+!/TrialTor/Guard.cs

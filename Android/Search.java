@@ -26,7 +26,7 @@ public class Search extends Activity {
         root.setPadding(dp(24),dp(32),dp(24),dp(32));
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.addView(root);
         setContentView(scroll);
-        label(root,"V-CHAN    /    0.3.1",16,0xff9f8cff);
+        label(root,"V-CHAN    /    0.3.2",16,0xff9f8cff);
         label(root,"Google di Chrome",26,0xffffffff);
         status=label(root,"",15,0xffbfbad6);
         power=new Button(this);power.setTextSize(28);power.setTextColor(0xffffffff);
@@ -64,4 +64,3 @@ public class Search extends Activity {
     protected void onResume(){super.onResume();tick.run();}
     protected void onPause(){handler.removeCallbacks(tick);super.onPause();}
 }
-

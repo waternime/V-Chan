@@ -7,10 +7,10 @@ Google Search dan Images lewat Tor, langsung dari Chrome yang kamu pakai sehari-
 
 **Gratis · Tanpa langganan · Android 10+ dan Windows x64**
 
-[Unduh untuk Android](https://github.com/waternime/V-Chan/releases/download/v0.3.1/V-Chan-0.3.1.apk) · [Unduh untuk Windows](https://github.com/waternime/V-Chan/releases/download/chrome-v0.2.3/V-Chan-Windows-x64.zip) · [Semua rilis](https://github.com/waternime/V-Chan/releases)
+[Unduh untuk Android](https://github.com/waternime/V-Chan/releases/download/v0.3.2/V-Chan-0.3.2.apk) · [Unduh untuk Windows](https://github.com/waternime/V-Chan/releases/download/v0.3.2/V-Chan-Windows-x64.zip) · [Semua rilis](https://github.com/waternime/V-Chan/releases)
 </div>
 
-| Android 0.3.1 | Ekstensi Chrome 0.2.2 |
+| Tampilan Android 0.3.1 | Tampilan Chrome 0.2.2 |
 | :---: | :---: |
 | <img src="docs/android.jpg" width="210" alt="Tombol ON di aplikasi Android"> | <img src="docs/chrome.png" width="295" alt="Panel V-Chan di toolbar Chrome"> |
 
@@ -20,26 +20,36 @@ Google Search dan Images lewat Tor, langsung dari Chrome yang kamu pakai sehari-
 
 Pada pengujian di REDMAGIC 8S Pro, Google Images menampilkan **SafeSearch Nonaktif**. Potongan layar ini menunjukkan pengaturan pada saat uji. Hasil bisa berbeda menurut akun, jaringan, atau lokasi koneksi Tor.
 
-## Android
+## Android 0.3.2
+
+**Pembaruan dari 0.3.1** — matikan V-Chan, lalu instal APK 0.3.2 di atas versi lama. Tidak perlu menghapus aplikasi. Versi ini mencoba alamat IP lain saat koneksi gagal dan menghitung waktu diam dari kedua arah koneksi agar unduhan yang masih berjalan tidak dianggap menganggur.
 
 1. Unduh APK dari tautan di atas. Jika diminta, izinkan instalasi dari sumber ini untuk memasang APK. Izin itu bisa dicabut lagi setelah instalasi.
 2. Buka V-Chan, ketuk **OFF**, lalu setujui permintaan VPN Android. Ini menggantikan VPN yang sedang dipakai.
 3. Tunggu sampai tombol berubah menjadi **ON**. Ketuk **Buka Chrome** atau buka Chrome seperti biasa.
 4. Selesai mencari? Ketuk **ON** untuk memutus koneksi. Kamu juga bisa memilih **Matikan** dari notifikasi bila tersedia.
 
-Tor sudah disertakan. Tidak perlu root, PC, atau debugging USB. Aplikasi ditujukan untuk Chrome stabil (com.android.chrome). Tombol ON dan OFF sudah diuji di REDMAGIC 8S Pro dengan Android 15.
+Tor sudah disertakan. Tidak perlu root, PC, atau debugging USB. Aplikasi ditujukan untuk Chrome stabil (com.android.chrome). Versi 0.3.1 sudah diuji di REDMAGIC 8S Pro dengan Android 15. Untuk 0.3.2, relay Java diuji di PC dengan Chrome biasa dan Incognito. Pengujian langsung APK 0.3.2 di HP masih diperlukan, khususnya untuk situs yang sebelumnya mengalami timeout.
 
-## Windows x64 · ekstensi 0.2.3
+## Windows x64 · ekstensi 0.2.5
 
-Jika muncul **ERR_PROXY_CONNECTION_FAILED**, jalankan ulang **Start-Selective.cmd**, tunggu sampai siap, lalu muat ulang Google. Buka ulang popup untuk mengecek port lokal. Jika perlu koneksi biasa, klik **Nonaktifkan**. V-Chan tidak otomatis mengirim pencarian secara langsung saat Tor berhenti.
-
-Untuk memperbarui ekstensi, matikan aturan lama, salin isi folder V-Chan-Chrome yang baru ke folder ekstensi sebelumnya, lalu klik **Reload** di chrome://extensions. Izinkan akses 127.0.0.1 untuk pemeriksaan lokal.
-
-1. Unduh **V-Chan-Windows-x64.zip** dari Releases dan ekstrak seluruh isinya. Arsip otomatis Source code tidak menyertakan program Tor.
-2. Jalankan **Start-Selective.cmd** dan tunggu Tor siap.
-3. Di Chrome, buka `chrome://extensions`, aktifkan **Developer mode**, pilih **Load unpacked**, lalu pilih folder **V-Chan-Chrome** hasil ekstraksi.
+1. Unduh **V-Chan-Windows-x64.zip** dari Releases dan ekstrak seluruh isinya. Paket Source code tidak menyertakan Tor.
+2. Jalankan **Start-Selective.cmd** sekali per sesi Windows. Tunggu sampai Tor siap. Tidak ada layanan yang dipasang saat Windows masuk.
+3. Buka chrome://extensions di Chrome, aktifkan **Developer mode**, pilih **Load unpacked**, lalu pilih folder **V-Chan-Chrome**.
 4. Sematkan ikon V-Chan di toolbar dan klik **Aktifkan**. Untuk menggunakan tombol di jendela samaran, izinkan ekstensi di menu Detail.
-5. Setelah selesai, klik **Nonaktifkan** sebelum menjalankan **Stop-Selective.cmd**. Jalankan Start lagi setelah PC dimulai ulang.
+5. **Nonaktifkan** melepas aturan proxy di Chrome. Jalankan **Stop-Selective.cmd** setelah itu jika ingin menghentikan Tor sekaligus pemantaunya.
+
+**Pembaruan dari versi lama** — klik Nonaktifkan lalu jalankan Stop-Selective.cmd lama. Ekstrak seluruh ZIP baru ke folder terpisah. Jalankan Start-Selective.cmd baru. Di chrome://extensions, hapus ekstensi versi lama dan muat folder V-Chan-Chrome baru. Jangan menjalankan dua salinan sekaligus.
+
+| Ikon toolbar | Arti dan tindakan |
+| --- | --- |
+| ON | Proxy SOCKS di PC merespons. Ini tidak menjamin Google dapat dijangkau. |
+| ... | Tor sedang dimulai ulang. Tunggu ON, lalu muat ulang tab yang gagal. |
+| ! | Terjadi kegagalan proxy atau pemantau tidak terdeteksi. Buka popup untuk mengecek lagi. Jika perlu, jalankan Start-Selective.cmd. |
+
+Pemantau memeriksa port SOCKS lokal 19050 sekitar setiap 2,5 detik. Jika proses Tor keluar atau port tidak merespons empat kali berturut-turut, pemantau mencoba memulai ulang Tor. Status dikirim ke ekstensi lewat 127.0.0.1:19051. Chrome memeriksa status sekitar setiap 30 detik saat aktif dan lebih sering ketika popup dibuka. Pemeriksaan ini tidak mengirim pencarian ke Google.
+
+Jika ERR_PROXY_CONNECTION_FAILED tetap muncul, klik **Nonaktifkan** untuk kembali ke koneksi biasa. V-Chan tidak otomatis memindahkan pencarian ke koneksi langsung saat Tor terputus.
 
 ## Apa yang lewat Tor?
 
@@ -71,7 +81,16 @@ Di Windows x64 dengan JDK 17, PowerShell, dan tar.exe, arahkan JAVA_HOME ke JDK.
 
 Skrip memeriksa SHA-256 unduhan dan membuat V-Chan.apk dengan kunci lokal baru. Simpan folder AndroidTools/work secara privat. APK dengan tanda tangan berbeda tidak bisa dipasang sebagai pembaruan langsung.
 
-Untuk Windows, ekstrak [Tor Expert Bundle Windows x64 16.0.4](https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-x86_64-16.0.4.tar.gz) ke TrialTor agar tor/tor.exe dan data/geoip tersedia di sebelah trial.conf. Pertahankan trial.conf dari repo.
+Untuk Windows, ekstrak [Tor Expert Bundle Windows x64 16.0.4](https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-x86_64-16.0.4.tar.gz) ke TrialTor agar tor/tor.exe dan data/geoip tersedia di sebelah trial.conf. Pertahankan trial.conf dan Guard.cs dari repo. Start-Selective.cmd menggunakan compiler .NET Framework 64-bit untuk membuat VChanGuard.exe jika belum tersedia.
+
+Uji relay tanpa HP dari folder repo dengan JDK 17 di PATH.
+
+~~~powershell
+javac -d AndroidTools/tests Android/Relay.java tests/RelayTest.java tests/IdleTransferTest.java
+java -cp AndroidTools/tests id.vchan.search.RelayTest
+# Uji transfer satu arah selama sekitar 195 detik
+java -cp AndroidTools/tests id.vchan.search.IdleTransferTest
+~~~
 
 ## Lisensi
 
