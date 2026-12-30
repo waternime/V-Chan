@@ -1,7 +1,8 @@
 {
     "manifest_version":  3,
     "name":  "V-Chan | Google Selective",
-    "version":  "0.2.2",
+    "version":  "0.2.3",
+    "host_permissions": ["http://127.0.0.1/*"],
     "permissions":  [
                         "proxy"
                     ],
@@ -37,3 +38,4 @@
                             }
                         ]
 }
+

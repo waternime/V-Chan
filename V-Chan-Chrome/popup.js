@@ -1,8 +1,20 @@
-﻿const settings = chrome.proxy.settings;
+const settings = chrome.proxy.settings;
 const button = document.querySelector("button");
 const statusText = document.querySelector("#status");
 const privateText = document.querySelector("#private");
 const owns = state => state.levelOfControl === "controlled_by_this_extension";
+
+// Tor answers a plain HTTP request on its SOCKS listener with a distinctive 501.
+// This only checks the local process, never a search or a remote site.
+async function torListening() {
+  try {
+    const response = await fetch("http://127.0.0.1:19050/", {
+      cache:"no-store", credentials:"omit", redirect:"error",
+      signal:AbortSignal.timeout(1800)
+    });
+    return response.status === 501 && /This is a SOCKS proxy/i.test(await response.text());
+  } catch { return false; }
+}
 
 async function update(toggle = false) {
   button.disabled = true;
@@ -11,7 +23,8 @@ async function update(toggle = false) {
     const active = owns(state);
     const blocked = !active && (state.levelOfControl !== "controllable_by_this_extension" ||
       !["system","direct"].includes(state.value.mode));
-    if (toggle && !blocked) {
+    const ready = !blocked && !(toggle && active) && await torListening();
+    if (toggle && !blocked && (active || ready)) {
       if (active) {
         await settings.clear({scope:"regular"});
       } else {
@@ -22,12 +35,13 @@ async function update(toggle = false) {
       }
       return update();
     }
-    document.body.classList.toggle("on",active);
-    document.querySelector("output").textContent = active ? "ON" : "OFF";
-    button.textContent = blocked ? "Proxy lain aktif" : active ? "Nonaktifkan" : "Aktifkan";
+    document.body.classList.toggle("on",active && ready);
+    document.querySelector("output").textContent = active ? (ready ? "ON" : "ERROR") : "OFF";
+    button.textContent = blocked ? "Proxy lain aktif" : active ? "Nonaktifkan" : ready ? "Aktifkan" : "Cek lagi";
     statusText.textContent = blocked ? "Periksa kebijakan Chrome atau ekstensi proxy lain." :
-      active ? "Aturan aktif. Koneksi Tor dan status SafeSearch belum diuji. Matikan di sini sebelum menghentikan Tor." :
-      "Jalankan Start-Selective.cmd sekali setelah menyalakan PC. Lalu aktifkan di sini.";
+      !ready ? (active ? "Tor tidak terdeteksi. Nonaktifkan untuk koneksi biasa, atau jalankan Start-Selective.cmd lalu muat ulang Google." : "Jalankan Start-Selective.cmd, tunggu Tor siap, lalu klik Cek lagi.") :
+      active ? "Proxy lokal merespons. Koneksi ke Google belum diuji." :
+      "Proxy lokal terdeteksi. Klik Aktifkan untuk memakai Tor.";
     button.disabled = blocked;
     const allowed = await chrome.extension.isAllowedIncognitoAccess();
     privateText.textContent = allowed ? "Akses penyamaran diizinkan." :
@@ -43,5 +57,5 @@ async function update(toggle = false) {
     button.disabled = false;
   }
 }
-button.onclick = () => update(button.textContent !== "Periksa lagi");
+button.onclick = () => update(["Aktifkan","Nonaktifkan"].includes(button.textContent));
 update();

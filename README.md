@@ -7,12 +7,18 @@ Google Search dan Images lewat Tor, langsung dari Chrome yang kamu pakai sehari-
 
 **Gratis · Tanpa langganan · Android 10+ dan Windows x64**
 
-[Unduh untuk Android](https://github.com/waternime/V-Chan/releases/download/v0.3.1/V-Chan-0.3.1.apk) · [Unduh untuk Windows](https://github.com/waternime/V-Chan/releases/download/v0.3.1/V-Chan-Windows-x64.zip) · [Semua rilis](https://github.com/waternime/V-Chan/releases)
+[Unduh untuk Android](https://github.com/waternime/V-Chan/releases/download/v0.3.1/V-Chan-0.3.1.apk) · [Unduh untuk Windows](https://github.com/waternime/V-Chan/releases/download/chrome-v0.2.3/V-Chan-Windows-x64.zip) · [Semua rilis](https://github.com/waternime/V-Chan/releases)
 </div>
 
 | Android 0.3.1 | Ekstensi Chrome 0.2.2 |
 | :---: | :---: |
 | <img src="docs/android.jpg" width="210" alt="Tombol ON di aplikasi Android"> | <img src="docs/chrome.png" width="295" alt="Panel V-Chan di toolbar Chrome"> |
+
+### Hasil uji di Android
+
+<img src="docs/safesearch.png" width="558" alt="Tab Gambar di Google dengan tanda centang pada SafeSearch Nonaktif">
+
+Pada pengujian di REDMAGIC 8S Pro, Google Images menampilkan **SafeSearch Nonaktif**. Potongan layar ini menunjukkan pengaturan pada saat uji. Hasil bisa berbeda menurut akun, jaringan, atau lokasi koneksi Tor.
 
 ## Android
 
@@ -23,7 +29,11 @@ Google Search dan Images lewat Tor, langsung dari Chrome yang kamu pakai sehari-
 
 Tor sudah disertakan. Tidak perlu root, PC, atau debugging USB. Aplikasi ditujukan untuk Chrome stabil (com.android.chrome). Tombol ON dan OFF sudah diuji di REDMAGIC 8S Pro dengan Android 15.
 
-## Windows x64
+## Windows x64 · ekstensi 0.2.3
+
+Jika muncul **ERR_PROXY_CONNECTION_FAILED**, jalankan ulang **Start-Selective.cmd**, tunggu sampai siap, lalu muat ulang Google. Buka ulang popup untuk mengecek port lokal. Jika perlu koneksi biasa, klik **Nonaktifkan**. V-Chan tidak otomatis mengirim pencarian secara langsung saat Tor berhenti.
+
+Untuk memperbarui ekstensi, matikan aturan lama, salin isi folder V-Chan-Chrome yang baru ke folder ekstensi sebelumnya, lalu klik **Reload** di chrome://extensions. Izinkan akses 127.0.0.1 untuk pemeriksaan lokal.
 
 1. Unduh **V-Chan-Windows-x64.zip** dari Releases dan ekstrak seluruh isinya. Arsip otomatis Source code tidak menyertakan program Tor.
 2. Jalankan **Start-Selective.cmd** dan tunggu Tor siap.
@@ -66,4 +76,3 @@ Untuk Windows, ekstrak [Tor Expert Bundle Windows x64 16.0.4](https://dist.torpr
 ## Lisensi
 
 Kode asli V-Chan memakai [MIT](LICENSE). Kamu boleh memakai, memodifikasi, dan membagikannya dengan menyertakan pemberitahuan lisensi. Lihat [komponen pihak ketiga](NOTICE.md) untuk lisensi masing-masing.
-
