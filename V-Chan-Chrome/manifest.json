@@ -1,0 +1,39 @@
+{
+    "manifest_version":  3,
+    "name":  "V-Chan | Google Selective",
+    "version":  "0.2.2",
+    "permissions":  [
+                        "proxy"
+                    ],
+    "action":  {
+                   "default_popup":  "popup.html",
+                   "default_icon":  {
+                                        "16":  "icon16.png",
+                                        "128":  "icon128.png",
+                                        "48":  "icon48.png",
+                                        "32":  "icon32.png"
+                                    }
+               },
+    "icons":  {
+                  "16":  "icon16.png",
+                  "128":  "icon128.png",
+                  "48":  "icon48.png",
+                  "32":  "icon32.png"
+              },
+    "background":  {
+                       "service_worker":  "worker.js"
+                   },
+    "content_scripts":  [
+                            {
+                                "run_at":  "document_start",
+                                "matches":  [
+                                                "https://www.google.com/*",
+                                                "https://google.com/*",
+                                                "https://images.google.com/*"
+                                            ],
+                                "js":  [
+                                           "results.js"
+                                       ]
+                            }
+                        ]
+}

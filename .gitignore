@@ -1,0 +1,13 @@
+/AndroidTools/
+/TrialTor/*
+!/TrialTor/trial.conf
+*.apk
+*.idsig
+*.p12
+*.jks
+*.pass
+*.keystore
+*.log
+*.zip
+.env*
+local.properties

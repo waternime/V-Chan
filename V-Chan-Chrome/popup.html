@@ -1,0 +1,26 @@
+﻿<!doctype html><meta charset="utf-8">
+<style>
+body{width:290px;background:#101629;color:#f4f6ff;font:14px/1.5 system-ui;padding:18px;margin:0}
+strong{color:#79e5ca;letter-spacing:2px}h2{margin:16px 0 4px}
+p{color:#c1cbe2;min-height:44px}button{width:100%;padding:12px;background:#79e5ca;border:none;border-radius:12px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}
+a{display:block;text-align:center;color:#bfcaff;margin-top:16px}
+header{display:flex;align-items:center;gap:10px}strong{color:white}
+output{margin-left:0;border-radius:14px;background:#29324b;padding:3px 12px;font-weight:700}
+.on output{background:#79e5ca;color:#101629}
+body{background:linear-gradient(145deg,#241b47,#101629 65%)}
+summary{cursor:pointer;color:#c1cbe2}button{margin-top:16px;font-size:15px}
+.on button{background:#393257;color:white;border:1px solid #8670dc}
+input{width:92%;border-radius:8px;border:1px solid #8670dc}
+</style>
+<header><img src="icon48.png" width="36" alt=""><strong>V-CHAN</strong><span style="margin-left:auto">Proxy</span><output aria-label="Status aturan proxy">...</output></header>
+<h2>Google Search &amp; Images</h2>
+<div>Tor lokal · 127.0.0.1:19050</div>
+<p id="status" role="status">Memeriksa aturan proxy...</p>
+<button disabled>Mohon tunggu</button>
+<p id="private"></p>
+<details><summary>Jalur koneksi</summary>
+<p>Semua halaman HTTPS di google.com, www.google.com, dan images.google.com memakai Tor. Situs lain terhubung langsung, melewati proxy sistem. Akun yang login tetap dikenali Google.</p></details>
+<a href="https://www.google.com/?hl=id" target="_blank">Google Bahasa Indonesia ↗</a><a href="https://www.google.com/safesearch?hl=id" target="_blank">Periksa SafeSearch ↗</a>
+<script src="popup.js"></script>
+
+
